@@ -181,13 +181,15 @@
 
 #threshold-value,
 #detail-value,
-#contrast-value {
+#contrast-value,
+#zoom-value {
   color: #e02a4d;
 }
 
 #stencil-threshold,
 #stencil-detail,
-#stencil-contrast {
+#stencil-contrast,
+#stencil-zoom {
   width: 100%;
   accent-color: #b51e3c;
 }
@@ -205,6 +207,7 @@
 }
 
 #stencil-format,
+#stencil-center,
 #stencil-reset,
 #stencil-download {
   width: 100%;
@@ -222,17 +225,25 @@
 }
 
 #stencil-reset,
+#stencil-center,
 #stencil-download {
   cursor: pointer;
 }
 
 #stencil-reset:active,
+#stencil-center:active,
 #stencil-download:active {
   border-style: inset;
 }
 
-#stencil-reset:hover {
+#stencil-reset:hover,
+#stencil-center:hover:not(:disabled) {
   color: #e02a4d;
+}
+
+#stencil-center:disabled {
+  color: #555;
+  cursor: not-allowed;
 }
 
 #stencil-download {
@@ -289,8 +300,23 @@
   max-width: 100%;
   max-height: 72vh;
   background: #fff;
+  cursor: grab;
   image-rendering: auto;
   box-shadow: 5px 5px 0 #2f0710;
+  touch-action: none;
+  user-select: none;
+}
+
+#stencil-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.preview-help {
+  margin: 9px 0 0;
+  color: #777;
+  font: 0.52rem "Courier New", monospace;
+  letter-spacing: 0.06em;
+  text-align: center;
 }
 
 @media (max-width: 760px) {

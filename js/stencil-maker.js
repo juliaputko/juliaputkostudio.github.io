@@ -3,17 +3,21 @@ const dropzone = document.querySelector("#stencil-dropzone");
 const thresholdInput = document.querySelector("#stencil-threshold");
 const detailInput = document.querySelector("#stencil-detail");
 const contrastInput = document.querySelector("#stencil-contrast");
+const zoomInput = document.querySelector("#stencil-zoom");
 const thresholdValue = document.querySelector("#threshold-value");
 const detailValue = document.querySelector("#detail-value");
 const contrastValue = document.querySelector("#contrast-value");
+const zoomValue = document.querySelector("#zoom-value");
 const invertInput = document.querySelector("#stencil-invert");
 const transparentInput = document.querySelector("#stencil-transparent");
 const formatInput = document.querySelector("#stencil-format");
+const centerButton = document.querySelector("#stencil-center");
 const resetButton = document.querySelector("#stencil-reset");
 const downloadButton = document.querySelector("#stencil-download");
 const modeButtons = [...document.querySelectorAll(".stencil-mode")];
 const canvas = document.querySelector("#stencil-canvas");
 const previewEmpty = document.querySelector("#preview-empty");
+const previewHelp = document.querySelector("#preview-help");
 const sizeLabel = document.querySelector("#stencil-size");
 const context = canvas.getContext("2d", { willReadFrequently: true });
 
@@ -23,6 +27,7 @@ const DEFAULTS = {
   level: 128,
   detail: 1,
   contrast: 30,
+  zoom: 100,
   invert: false,
   transparent: false,
   format: "image/png",
@@ -31,6 +36,13 @@ let sourceImage = null;
 let sourceName = "stencil";
 let currentMode = DEFAULTS.mode;
 let renderTimer = 0;
+let panX = 0;
+let panY = 0;
+let draggingImage = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragStartPanX = 0;
+let dragStartPanY = 0;
 
 const makeThreshold = (gray, level) => {
   const result = new Uint8Array(gray.length);
@@ -326,16 +338,46 @@ const scheduleRender = () => {
   renderTimer = window.setTimeout(() => requestAnimationFrame(renderStencil), 45);
 };
 
+const getOutputSize = () => {
+  const scale = Math.min(
+    1,
+    MAX_DIMENSION / Math.max(sourceImage.naturalWidth, sourceImage.naturalHeight),
+  );
+  return {
+    width: Math.max(1, Math.round(sourceImage.naturalWidth * scale)),
+    height: Math.max(1, Math.round(sourceImage.naturalHeight * scale)),
+    scale,
+  };
+};
+
+const clampPan = (width, height, zoom) => {
+  const maximumX = (width * zoom - width) / 2;
+  const maximumY = (height * zoom - height) / 2;
+  panX = Math.max(-maximumX, Math.min(maximumX, panX));
+  panY = Math.max(-maximumY, Math.min(maximumY, panY));
+};
+
 const renderStencil = () => {
   if (!sourceImage) return;
 
-  const scale = Math.min(1, MAX_DIMENSION / Math.max(sourceImage.naturalWidth, sourceImage.naturalHeight));
-  canvas.width = Math.max(1, Math.round(sourceImage.naturalWidth * scale));
-  canvas.height = Math.max(1, Math.round(sourceImage.naturalHeight * scale));
+  const { width, height, scale } = getOutputSize();
+  const zoom = Number(zoomInput.value) / 100;
+  clampPan(width, height, zoom);
+
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
 
   context.fillStyle = "#fff";
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(sourceImage, 0, 0, canvas.width, canvas.height);
+  const drawnWidth = sourceImage.naturalWidth * scale * zoom;
+  const drawnHeight = sourceImage.naturalHeight * scale * zoom;
+  context.drawImage(
+    sourceImage,
+    (canvas.width - drawnWidth) / 2 + panX,
+    (canvas.height - drawnHeight) / 2 + panY,
+    drawnWidth,
+    drawnHeight,
+  );
 
   const sourceData = context.getImageData(0, 0, canvas.width, canvas.height);
   const pixels = sourceData.data;
@@ -402,9 +444,12 @@ const renderStencil = () => {
   thresholdValue.value = level;
   detailValue.value = detail;
   contrastValue.value = contrast;
+  zoomValue.value = `${zoomInput.value}%`;
   sizeLabel.textContent = `${canvas.width} × ${canvas.height} PX`;
   previewEmpty.hidden = true;
+  previewHelp.hidden = false;
   canvas.hidden = false;
+  centerButton.disabled = false;
   downloadButton.disabled = false;
 };
 
@@ -420,6 +465,10 @@ const loadFile = (file) => {
 
   image.onload = () => {
     sourceImage = image;
+    panX = 0;
+    panY = 0;
+    zoomInput.value = DEFAULTS.zoom;
+    zoomValue.value = `${DEFAULTS.zoom}%`;
     renderStencil();
     URL.revokeObjectURL(objectUrl);
     dropzone.querySelector("strong").textContent = file.name.toUpperCase();
@@ -470,6 +519,47 @@ modeButtons.forEach((button) => {
   });
 });
 
+zoomInput.addEventListener("input", () => {
+  zoomValue.value = `${zoomInput.value}%`;
+  scheduleRender();
+});
+
+centerButton.addEventListener("click", () => {
+  panX = 0;
+  panY = 0;
+  scheduleRender();
+});
+
+canvas.addEventListener("pointerdown", (event) => {
+  if (!sourceImage || event.button !== 0) return;
+  draggingImage = true;
+  dragStartX = event.clientX;
+  dragStartY = event.clientY;
+  dragStartPanX = panX;
+  dragStartPanY = panY;
+  canvas.classList.add("is-dragging");
+  canvas.setPointerCapture(event.pointerId);
+});
+
+canvas.addEventListener("pointermove", (event) => {
+  if (!draggingImage) return;
+  event.preventDefault();
+  const bounds = canvas.getBoundingClientRect();
+  panX = dragStartPanX + (event.clientX - dragStartX) * (canvas.width / bounds.width);
+  panY = dragStartPanY + (event.clientY - dragStartY) * (canvas.height / bounds.height);
+  scheduleRender();
+});
+
+const stopDraggingImage = (event) => {
+  if (!draggingImage) return;
+  draggingImage = false;
+  canvas.classList.remove("is-dragging");
+  if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+};
+
+canvas.addEventListener("pointerup", stopDraggingImage);
+canvas.addEventListener("pointercancel", stopDraggingImage);
+
 invertInput.addEventListener("change", scheduleRender);
 transparentInput.addEventListener("change", () => {
   if (transparentInput.checked) formatInput.value = "image/png";
@@ -488,13 +578,17 @@ resetButton.addEventListener("click", () => {
   thresholdInput.value = DEFAULTS.level;
   detailInput.value = DEFAULTS.detail;
   contrastInput.value = DEFAULTS.contrast;
+  zoomInput.value = DEFAULTS.zoom;
   invertInput.checked = DEFAULTS.invert;
   transparentInput.checked = DEFAULTS.transparent;
   formatInput.value = DEFAULTS.format;
+  panX = 0;
+  panY = 0;
 
   thresholdValue.value = DEFAULTS.level;
   detailValue.value = DEFAULTS.detail;
   contrastValue.value = DEFAULTS.contrast;
+  zoomValue.value = `${DEFAULTS.zoom}%`;
   modeButtons.forEach((button) => {
     button.classList.toggle("is-active", button.dataset.mode === DEFAULTS.mode);
   });

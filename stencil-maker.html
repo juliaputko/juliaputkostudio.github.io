@@ -62,6 +62,13 @@
             </label>
             <input id="stencil-contrast" type="range" min="-80" max="100" value="30">
 
+            <label for="stencil-zoom">
+              <span>IMAGE ZOOM</span>
+              <output id="zoom-value" for="stencil-zoom">100%</output>
+            </label>
+            <input id="stencil-zoom" type="range" min="100" max="400" step="5" value="100">
+            <button id="stencil-center" type="button" disabled>CENTER IMAGE</button>
+
             <label class="stencil-check">
               <input id="stencil-invert" type="checkbox">
               <span>Invert black and white</span>
@@ -94,6 +101,7 @@
             <p id="preview-empty">Your stencil will appear here.</p>
             <canvas id="stencil-canvas" hidden></canvas>
           </div>
+          <p class="preview-help" id="preview-help" hidden>CLICK AND DRAG THE IMAGE TO REPOSITION</p>
         </section>
       </div>
     </main>
