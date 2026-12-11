@@ -31,31 +31,66 @@
     <div class="art-text3">SKETCHBOOK</div>
     </div>
 
+        <section class="sketchbook-publisher" aria-labelledby="sketchbook-publisher-title">
+          <div class="sketchbook-publisher-heading">
+            <h2 id="sketchbook-publisher-title">UPLOAD FILES</h2>
+            <span id="github-connection-label" data-connected="false">OWNER NOT CONNECTED</span>
+          </div>
+
+          <form id="github-connect-form">
+            <label for="github-token">OWNER GITHUB TOKEN</label>
+            <input
+              id="github-token"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="github_pat_..."
+              required
+            >
+            <button id="github-connect" type="submit">CONNECT GITHUB</button>
+          </form>
+
+          <div class="sketchbook-upload-control">
+            <label for="sketchbook-upload">SELECT IMAGES TO PUBLISH</label>
+            <input
+              id="sketchbook-upload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              multiple
+              disabled
+            >
+          </div>
+
+          <button id="github-forget" type="button" hidden>FORGET SAVED TOKEN</button>
+          <p id="github-publish-status" role="status">
+            Connect the owner GitHub account to publish images.
+          </p>
+          <small>
+            Selected files are committed to the public sketchbook. The token is saved only in
+            this browser.
+          </small>
+        </section>
+
         <div class="sketchbook-grid">
+          <a href="../assets/Scan 3.png" data-lightbox="sketches">
+            <img src="../assets/Scan 3.png" alt="Scanned artwork">
+          </a>
           <a href="../assets/Scanned Documents.jpg" data-lightbox="sketches">
             <img src="../assets/Scanned Documents.jpg" alt="Sketch 1">
           </a>
+          <a href="../assets/sketch2.png" data-lightbox="sketches">
+            <img src="../assets/sketch2.png" alt="Sketch 2">
+          </a>
           <a href="../assets/sketch3.jpeg" data-lightbox="sketches">
-            <img src="../assets/sketch3.jpeg" alt="Sketch 2">
+            <img src="../assets/sketch3.jpeg" alt="Sketch 3">
           </a>
-            <a href="../assets/sketch4.jpeg" data-lightbox="sketches">
-            <img src="../assets/sketch4.jpeg" alt="Sketch 2">
+          <a href="../assets/sketch4.jpeg" data-lightbox="sketches">
+            <img src="../assets/sketch4.jpeg" alt="Sketch 4">
           </a>
-          <a href="../assets/Scanned Documents.jpg" data-lightbox="sketches">
-            <img src="../assets/Scanned Documents.jpg" alt="Sketch 3">
-          </a>
-          <a href="../assets/Scanned Documents.jpg" data-lightbox="sketches">
-            <img src="../assets/Scanned Documents.jpg" alt="Sketch 4">
-          </a>
-          <a href="../assets/Scanned Documents.jpg" data-lightbox="sketches">
-            <img src="../assets/Scanned Documents.jpg" alt="Sketch 2">
-          </a>
-          <a href="../assets/Scanned Documents.jpg" data-lightbox="sketches">
-            <img src="../assets/Scanned Documents.jpg" alt="Sketch 3">
-          </a>
-          
-          <!-- Add more images the same way -->
         </div>
+        <p class="sketchbook-upload-status" id="sketchbook-upload-status">
+          Loading recent uploads…
+        </p>
 
 
 
@@ -76,6 +111,8 @@
 <script src="../js/scroll-sparkles.js"></script>
 <script src="../js/load.js"></script>
 <script type="module" src="../js/site-shell.js"></script>
+<script type="module" src="../js/sketchbook-gallery.js"></script>
+<script type="module" src="../js/github-sketchbook-publisher.js"></script>
 <script src="../js/sketchbook-lightbox.js"></script>
 </body>
 </html>

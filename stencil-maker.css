@@ -8,9 +8,9 @@
 }
 
 .stencil-maker {
-  width: min(1040px, calc(100% - 24px));
-  margin: 34px auto 65px;
-  padding: clamp(14px, 3vw, 28px);
+  width: min(980px, calc(100% - 24px));
+  margin: 24px auto 48px;
+  padding: clamp(12px, 2.4vw, 22px);
   border: 6px ridge #9e1c37;
   background:
     linear-gradient(rgba(117, 15, 35, 0.06) 1px, transparent 1px),
@@ -22,28 +22,28 @@
 
 .stencil-maker::before {
   display: block;
-  margin-bottom: 20px;
-  padding: 5px 8px;
+  margin-bottom: 14px;
+  padding: 4px 7px;
   border: 2px inset #79152a;
   background: #130207;
   color: #d12648;
   content: "STENCIL MAKER";
-  font: 0.63rem "Courier New", monospace;
+  font: 0.56rem "Courier New", monospace;
   letter-spacing: 0.08em;
   text-align: center;
 }
 
 .stencil-intro {
-  margin-bottom: 26px;
-  padding: 12px 10px 25px;
+  margin-bottom: 18px;
+  padding: 8px 8px 16px;
   border-bottom: 1px dashed #9e1c37;
   text-align: center;
 }
 
 .stencil-kicker {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   color: #888;
-  font: 0.6rem "Courier New", monospace;
+  font: 0.54rem "Courier New", monospace;
   letter-spacing: 0.2em;
 }
 
@@ -64,26 +64,26 @@
 
 .stencil-workspace {
   display: grid;
-  grid-template-columns: 285px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 14px;
   align-items: start;
 }
 
 .stencil-controls,
 .stencil-preview {
   min-width: 0;
-  padding: 10px;
+  padding: 8px;
   border: 4px ridge #77162a;
   background: #090909;
 }
 
 .stencil-dropzone {
   display: flex;
-  min-height: 175px;
+  min-height: 145px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding: 18px;
+  padding: 14px;
   border: 3px dashed #b42140;
   background: #110207;
   color: #ddd;
@@ -108,30 +108,30 @@
 
 .dropzone-mark {
   color: #d12648;
-  font: 2.8rem/0.8 "Courier New", monospace;
+  font: 2.35rem/0.8 "Courier New", monospace;
 }
 
 .stencil-dropzone strong {
-  margin-top: 12px;
-  font: bold 0.72rem "Courier New", monospace;
+  margin-top: 9px;
+  font: bold 0.64rem "Courier New", monospace;
 }
 
 .stencil-dropzone > span:not(.dropzone-mark) {
-  margin-top: 6px;
+  margin-top: 4px;
   color: #999;
-  font-size: 0.72rem;
+  font-size: 0.64rem;
 }
 
 .stencil-dropzone small {
-  margin-top: 15px;
+  margin-top: 10px;
   color: #6e6e6e;
   font: 0.52rem "Courier New", monospace;
 }
 
 .stencil-options {
   display: grid;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .stencil-modes {
@@ -158,12 +158,12 @@
 }
 
 .stencil-mode {
-  min-height: 34px;
+  min-height: 30px;
   border: 3px outset #77162a;
   border-radius: 0;
   background: #140309;
   color: #bbb;
-  font: bold 0.55rem "Courier New", monospace;
+  font: bold 0.5rem "Courier New", monospace;
   cursor: pointer;
 }
 
@@ -211,12 +211,12 @@
 #stencil-reset,
 #stencil-download {
   width: 100%;
-  min-height: 38px;
+  min-height: 34px;
   border: 3px outset #77162a;
   border-radius: 0;
   background: #120308;
   color: #ddd;
-  font: bold 0.62rem "Courier New", monospace;
+  font: bold 0.56rem "Courier New", monospace;
   letter-spacing: 0.06em;
 }
 
@@ -264,6 +264,114 @@
   font: 0.52rem/1.4 "Courier New", monospace;
 }
 
+.github-publisher {
+  margin-top: 16px;
+  padding: 10px;
+  border: 2px inset #77162a;
+  background: #100207;
+  font-family: "Courier New", monospace;
+}
+
+.github-publisher-heading,
+.recent-uploads-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.github-publisher h2,
+.recent-uploads h2 {
+  margin: 0;
+  color: #ccc;
+  font: bold 0.58rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+#github-connection-label {
+  color: #777;
+  font-size: 0.48rem;
+}
+
+#github-connection-label[data-connected="true"] {
+  color: #54b86a;
+}
+
+#github-connect-form {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+#github-connect-form label {
+  color: #888;
+  font-size: 0.5rem;
+}
+
+#github-token,
+#github-connect,
+#github-forget {
+  min-width: 0;
+  min-height: 34px;
+  border: 2px outset #77162a;
+  border-radius: 0;
+  background: #080808;
+  color: #ddd;
+  font: 0.55rem "Courier New", monospace;
+}
+
+#github-token {
+  padding: 0 7px;
+}
+
+#github-connect,
+#github-forget {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#github-forget {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#github-connect:hover,
+#github-forget:hover {
+  color: #e02a4d;
+}
+
+#github-connect:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+#github-publish-status {
+  margin: 9px 0 0;
+  color: #888;
+  font-size: 0.52rem;
+  line-height: 1.4;
+}
+
+#github-publish-status[data-state="success"] {
+  color: #54b86a;
+}
+
+#github-publish-status[data-state="error"] {
+  color: #ff526d;
+}
+
+#github-publish-status[data-state="working"] {
+  color: #e1b34d;
+}
+
+.github-publisher small {
+  display: block;
+  margin-top: 8px;
+  color: #666;
+  font-size: 0.46rem;
+  line-height: 1.45;
+}
+
 .preview-heading {
   display: flex;
   justify-content: space-between;
@@ -275,7 +383,7 @@
 
 .preview-stage {
   display: flex;
-  min-height: 610px;
+  min-height: 520px;
   align-items: center;
   justify-content: center;
   padding: clamp(10px, 2vw, 22px);
@@ -319,6 +427,65 @@
   text-align: center;
 }
 
+.recent-uploads {
+  margin-top: 18px;
+  padding: 12px;
+  border: 4px ridge #77162a;
+  background: #090909;
+}
+
+.recent-uploads-heading {
+  padding: 2px 2px 10px;
+}
+
+.recent-uploads-heading a {
+  color: #a51d39;
+  font: bold 0.5rem "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+
+.recent-uploads-heading a:hover {
+  color: #e02a4d;
+}
+
+#recent-uploads-status {
+  margin: 8px 0;
+  color: #777;
+  font: 0.58rem "Courier New", monospace;
+}
+
+#recent-uploads-status[data-state="error"] {
+  color: #ff526d;
+}
+
+.recent-uploads-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.recent-uploads-grid a {
+  display: block;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 2px outset #77162a;
+  background: #16040a;
+  overflow: hidden;
+}
+
+.recent-uploads-grid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.recent-uploads-grid a:hover img {
+  filter: contrast(1.08);
+  transform: scale(1.035);
+}
+
 @media (max-width: 760px) {
   .stencil-maker {
     width: calc(100% - 14px);
@@ -338,5 +505,9 @@
 
   .preview-stage {
     min-height: 360px;
+  }
+
+  .recent-uploads-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

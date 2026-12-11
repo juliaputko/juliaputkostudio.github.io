@@ -24,42 +24,173 @@
 
  <div class="bodya">
 
-  <div class="piece1">
-  <img src='Scan 3.png' style="width: 300px;">
+  <p class="desktop-hint">DOUBLE-CLICK AN ICON TO OPEN · DRAG TO REARRANGE</p>
+  <div class="desktop-icon-area" id="desktop-icon-area" aria-label="Portfolio desktop">
+    <a
+      class="desktop-icon"
+      href="#desktop-gallery-window"
+      data-open-desktop-window="desktop-gallery-window"
+      style="--icon-x: 34px; --icon-y: 42px;"
+    >
+      <img src="assets/IMG_7646.jpg" alt="" draggable="false">
+      <span>GALLERY</span>
+    </a>
+    <a
+      class="desktop-icon"
+      href="#desktop-sketchbook-window"
+      data-open-desktop-window="desktop-sketchbook-window"
+      style="--icon-x: 184px; --icon-y: 22px;"
+    >
+      <img src="assets/sketchbook.png" alt="" draggable="false">
+      <span>SKETCHBOOK</span>
+    </a>
+    <a
+      class="desktop-icon"
+      href="#desktop-connections-window"
+      data-open-desktop-window="desktop-connections-window"
+      style="--icon-x: 82px; --icon-y: 222px;"
+    >
+      <img src="assets/IMG_7647.jpg" alt="" draggable="false">
+      <span>CONNECTIONS</span>
+    </a>
+    <a
+      class="desktop-icon"
+      href="#desktop-stencil-window"
+      data-open-desktop-window="desktop-stencil-window"
+      style="--icon-x: 286px; --icon-y: 178px;"
+    >
+      <img src="assets/Scanned Documents.jpg" alt="" draggable="false">
+      <span>STENCIL</span>
+    </a>
+    <a
+      class="desktop-icon"
+      href="#desktop-chrome-window"
+      data-open-desktop-window="desktop-chrome-window"
+      style="--icon-x: 44px; --icon-y: 352px;"
+    >
+      <img src="assets/multidbcover.png" alt="" draggable="false">
+      <span>CHROME</span>
+    </a>
+    <a
+      class="desktop-icon"
+      href="#desktop-daily-window"
+      data-open-desktop-window="desktop-daily-window"
+      style="--icon-x: 218px; --icon-y: 316px;"
+    >
+      <img src="assets/previewcover.png" alt="" draggable="false">
+      <span>DAILY ART</span>
+    </a>
+    <a
+      class="desktop-icon"
+      href="#desktop-about-window"
+      data-open-desktop-window="desktop-about-window"
+      style="--icon-x: 456px; --icon-y: 316px;"
+    >
+      <img src="assets/profilepic.png" alt="" draggable="false">
+      <span>ABOUT JULIA</span>
+    </a>
   </div>
 
-  <div class="portfolio-layout">
-    <nav class="portfolio-web-directory" aria-label="Web directory">
-      <h2>WEB DIRECTORY</h2>
-      <div>
-        <a href="art/gallery.html">[01] Gallery</a>
-        <a href="art/sketchbook.html">[02] Sketchbook</a>
-        <a href="art/museum-connections.html">[03] Connections</a>
-        <a href="stencil-maker.html">[04] Stencil Maker</a>
-        <a href="technochrome.html">[05] Technochrome</a>
-        <a href="daily-art.html">[06] Daily Artwork</a>
-        <a href="about.html">[07] About Julia</a>
+  <section
+    class="desktop-gallery-window"
+    id="desktop-gallery-window"
+    role="dialog"
+    aria-labelledby="desktop-gallery-title"
+    hidden
+  >
+    <header class="desktop-gallery-titlebar">
+      <span id="desktop-gallery-title">GALLERY.EXE</span>
+      <div class="desktop-gallery-actions">
+        <button type="button" data-window-action="minimize" aria-label="Minimize gallery">_</button>
+        <a
+          href="art/gallery.html"
+          aria-label="Open gallery as a full page"
+          title="Open full page"
+        >□</a>
+        <button type="button" data-window-action="close" aria-label="Close gallery">×</button>
       </div>
-    </nav>
+    </header>
 
-    <div class="button-container">
-  <a href="art/gallery.html" class="image-button">
-     <p class ="art-text1">GALLERY</p>
-    <img src="assets/IMG_7646.jpg" alt="Gallery">
-   
-  </a>
+    <div class="desktop-gallery-menu">
+      <span>FILE</span>
+      <span>VIEW</span>
+      <span>HELP</span>
+      <button type="button" data-window-action="flip">FLIP THROUGH</button>
+    </div>
 
-  <a href="art/sketchbook.html" class="image-button">
-     <p class ="art-text2">SKETCHBOOK</p>
-    <img src="assets/sketchbook.png" alt="Sketchbook">
-   
-  </a>
+    <div class="desktop-gallery-content">
+      <div class="desktop-gallery-grid">
+        <img src="assets/IMG_7646.jpg" alt="Artwork 1">
+        <img src="assets/IMG_7647.jpg" alt="Artwork 2">
+        <img src="assets/IMG_7646.jpg" alt="Artwork 3">
+        <img src="assets/IMG_7647.jpg" alt="Artwork 4">
+        <img src="assets/IMG_7646.jpg" alt="Artwork 5">
+        <img src="assets/IMG_7647.jpg" alt="Artwork 6">
+        <img src="assets/IMG_7646.jpg" alt="Artwork 7">
+        <img src="assets/IMG_7647.jpg" alt="Artwork 8">
+      </div>
+    </div>
 
-  <a href="art/museum-connections.html" class="image-button">
-    <p class="art-text2">MUSEUM CONNECTIONS</p>
-    <img src="assets/IMG_7647.jpg" alt="Museum Connections exhibit">
-  </a>
-  </div>
+    <footer class="desktop-gallery-status">8 OBJECTS · DRAG TITLE BAR · RESIZE FROM CORNER</footer>
+  </section>
+
+  <section
+    class="desktop-gallery-window"
+    id="desktop-sketchbook-window"
+    role="dialog"
+    aria-labelledby="desktop-sketchbook-title"
+    hidden
+  >
+    <header class="desktop-gallery-titlebar">
+      <span id="desktop-sketchbook-title">SKETCHBOOK.EXE</span>
+      <div class="desktop-gallery-actions">
+        <button type="button" data-window-action="minimize" aria-label="Minimize sketchbook">_</button>
+        <a
+          href="art/sketchbook.html"
+          aria-label="Open sketchbook as a full page"
+          title="Open full page"
+        >□</a>
+        <button type="button" data-window-action="close" aria-label="Close sketchbook">×</button>
+      </div>
+    </header>
+
+    <div class="desktop-gallery-menu">
+      <span>FILE</span>
+      <span>VIEW</span>
+      <span>HELP</span>
+      <button type="button" data-window-action="flip">FLIP THROUGH</button>
+    </div>
+
+    <div class="desktop-gallery-content">
+      <div class="desktop-gallery-grid">
+        <img src="assets/Scan 3.png" alt="Scanned artwork">
+        <img src="assets/Scanned Documents.jpg" alt="Sketch 1">
+        <img src="assets/sketch2.png" alt="Sketch 2">
+        <img src="assets/sketch3.jpeg" alt="Sketch 3">
+        <img src="assets/sketch4.jpeg" alt="Sketch 4">
+      </div>
+    </div>
+
+    <footer class="desktop-gallery-status">5 OBJECTS · DRAG TITLE BAR · RESIZE FROM CORNER</footer>
+  </section>
+
+  <div class="desktop-taskbar" aria-label="Minimized windows">
+    <button
+      class="desktop-task-button"
+      type="button"
+      data-restore-window="desktop-gallery-window"
+      hidden
+    >
+      GALLERY.EXE
+    </button>
+    <button
+      class="desktop-task-button"
+      type="button"
+      data-restore-window="desktop-sketchbook-window"
+      hidden
+    >
+      SKETCHBOOK.EXE
+    </button>
   </div>
 
 
@@ -91,5 +222,7 @@
 <script src="js/scroll-sparkles.js"></script>
 <script src="js/load.js"></script>
 <script type="module" src="js/site-shell.js"></script>
+<script type="module" src="js/desktop-windows.js"></script>
+<script type="module" src="js/desktop-icons.js"></script>
 </body>
 </html>

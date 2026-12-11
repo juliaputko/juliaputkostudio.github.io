@@ -89,7 +89,9 @@
             <button id="stencil-download" type="button" disabled>DOWNLOAD STENCIL</button>
           </div>
 
-          <p class="stencil-privacy">Your image is processed locally and is not uploaded.</p>
+          <p class="stencil-privacy">
+            Your image is processed locally and is not uploaded.
+          </p>
         </section>
 
         <section class="stencil-preview" aria-live="polite">
@@ -104,6 +106,15 @@
           <p class="preview-help" id="preview-help" hidden>CLICK AND DRAG THE IMAGE TO REPOSITION</p>
         </section>
       </div>
+
+      <section class="recent-uploads" aria-labelledby="recent-uploads-title">
+        <div class="recent-uploads-heading">
+          <h2 id="recent-uploads-title">RECENT UPLOADS</h2>
+          <a href="art/sketchbook.html">VIEW ALL IN SKETCHBOOK</a>
+        </div>
+        <p id="recent-uploads-status">Loading recent images…</p>
+        <div class="recent-uploads-grid" id="recent-uploads-grid"></div>
+      </section>
     </main>
 
     <site-footer></site-footer>
@@ -111,5 +122,6 @@
 
   <script type="module" src="js/site-shell.js"></script>
   <script src="js/stencil-maker.js"></script>
+  <script type="module" src="js/recent-sketchbook-images.js"></script>
 </body>
 </html>

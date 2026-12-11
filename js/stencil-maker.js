@@ -22,6 +22,9 @@ const sizeLabel = document.querySelector("#stencil-size");
 const context = canvas.getContext("2d", { willReadFrequently: true });
 
 const MAX_DIMENSION = 4096;
+const IMAGE_DATABASE = "stencil-maker";
+const IMAGE_STORE = "images";
+const SAVED_IMAGE_KEY = "uploaded-image";
 const DEFAULTS = {
   mode: "linework",
   level: 128,
@@ -357,6 +360,56 @@ const clampPan = (width, height, zoom) => {
   panY = Math.max(-maximumY, Math.min(maximumY, panY));
 };
 
+const openImageDatabase = () =>
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open(IMAGE_DATABASE, 1);
+    request.addEventListener("upgradeneeded", () => {
+      if (!request.result.objectStoreNames.contains(IMAGE_STORE)) {
+        request.result.createObjectStore(IMAGE_STORE);
+      }
+    });
+    request.addEventListener("success", () => resolve(request.result));
+    request.addEventListener("error", () => reject(request.error));
+  });
+
+const saveUploadedImage = async (file) => {
+  if (!("indexedDB" in window)) return;
+
+  try {
+    const database = await openImageDatabase();
+    await new Promise((resolve, reject) => {
+      const transaction = database.transaction(IMAGE_STORE, "readwrite");
+      transaction.objectStore(IMAGE_STORE).put(file, SAVED_IMAGE_KEY);
+      transaction.addEventListener("complete", resolve);
+      transaction.addEventListener("error", () => reject(transaction.error));
+    });
+    database.close();
+  } catch (error) {
+    console.warn("The uploaded image could not be saved locally.", error);
+  }
+};
+
+const restoreUploadedImage = async () => {
+  if (!("indexedDB" in window)) return null;
+
+  try {
+    const database = await openImageDatabase();
+    const file = await new Promise((resolve, reject) => {
+      const request = database
+        .transaction(IMAGE_STORE, "readonly")
+        .objectStore(IMAGE_STORE)
+        .get(SAVED_IMAGE_KEY);
+      request.addEventListener("success", () => resolve(request.result ?? null));
+      request.addEventListener("error", () => reject(request.error));
+    });
+    database.close();
+    return file;
+  } catch (error) {
+    console.warn("The uploaded image could not be restored.", error);
+    return null;
+  }
+};
+
 const renderStencil = () => {
   if (!sourceImage) return;
 
@@ -453,7 +506,7 @@ const renderStencil = () => {
   downloadButton.disabled = false;
 };
 
-const loadFile = (file) => {
+const loadFile = (file, remember = true) => {
   if (!file?.type.startsWith("image/")) {
     dropzone.querySelector("strong").textContent = "PLEASE CHOOSE AN IMAGE";
     return;
@@ -472,6 +525,9 @@ const loadFile = (file) => {
     renderStencil();
     URL.revokeObjectURL(objectUrl);
     dropzone.querySelector("strong").textContent = file.name.toUpperCase();
+    if (remember) {
+      void saveUploadedImage(file);
+    }
   };
 
   image.onerror = () => {
@@ -615,4 +671,8 @@ downloadButton.addEventListener("click", () => {
     mimeType,
     0.94,
   );
+});
+
+void restoreUploadedImage().then((file) => {
+  if (file) loadFile(file, false);
 });

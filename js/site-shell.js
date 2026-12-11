@@ -8,12 +8,15 @@ class SiteHeader extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host {
-          --header-height: clamp(88px, 12vh, 140px);
+          --header-height: clamp(68px, 9vh, 104px);
           display: block;
           height: var(--header-height);
         }
 
-        * { box-sizing: border-box; }
+        * {
+          box-sizing: border-box;
+          font-family: "Courier New", Courier, monospace !important;
+        }
 
         header {
           position: fixed;
@@ -39,6 +42,7 @@ class SiteHeader extends HTMLElement {
         .inner {
           display: grid;
           width: 100%;
+          height: 100%;
           max-width: 2000px;
           grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
           align-items: center;
@@ -46,13 +50,15 @@ class SiteHeader extends HTMLElement {
         }
 
         .name {
+          display: flex;
+          height: 100%;
+          align-items: center;
           justify-self: start;
           color: #fff;
-          font: 20 1.2em Arial, Helvetica, sans-serif;
+          font-size: clamp(0.88rem, 1.35vw, 1.08rem);
+          font-weight: 700;
           text-decoration: none;
           white-space: nowrap;
-          transform: scale(2, 1.5);
-          transform-origin: left center;
         }
 
         .logo-link {
@@ -68,10 +74,16 @@ class SiteHeader extends HTMLElement {
           opacity: 0.4;
         }
 
-        nav { justify-self: end; }
+        nav {
+          display: flex;
+          height: 100%;
+          align-items: center;
+          justify-self: end;
+        }
 
         ul {
           display: flex;
+          height: 100%;
           align-items: center;
           gap: clamp(10px, 2vw, 20px);
           margin: 0;
@@ -80,6 +92,10 @@ class SiteHeader extends HTMLElement {
         }
 
         nav a {
+          position: relative;
+          display: flex;
+          height: 100%;
+          align-items: center;
           color: #fff;
           font: 500 clamp(0.78rem, 1.2vw, 1rem) Arial, Helvetica, sans-serif;
           text-decoration: none;
@@ -88,15 +104,69 @@ class SiteHeader extends HTMLElement {
 
         a:hover { opacity: 0.75; }
 
+        [data-description] {
+          position: relative;
+        }
+
+        [data-description]::after {
+          position: absolute;
+          z-index: 20;
+          top: calc(100% + 13px);
+          left: 50%;
+          width: max-content;
+          max-width: 220px;
+          padding: 7px 9px;
+          border: 1px solid #777;
+          background: #d3d3d3;
+          color: #000;
+          content: attr(data-description);
+          font-size: 0.58rem;
+          font-weight: 400;
+          line-height: 1.35;
+          opacity: 0;
+          pointer-events: none;
+          text-align: center;
+          transform: translate(-50%, -4px);
+          transition: opacity 0.15s ease, transform 0.15s ease;
+          white-space: normal;
+        }
+
+        [data-description]:hover::after,
+        [data-description]:focus-visible::after {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+
+        .name::after {
+          left: 0;
+          transform: translate(0, -4px);
+        }
+
+        .name:hover::after,
+        .name:focus-visible::after {
+          transform: translate(0, 0);
+        }
+
+        nav li:last-child a::after {
+          right: 0;
+          left: auto;
+          transform: translate(0, -4px);
+        }
+
+        nav li:last-child a:hover::after,
+        nav li:last-child a:focus-visible::after {
+          transform: translate(0, 0);
+        }
+
         @keyframes spin {
           to { transform: rotate(360deg); }
         }
 
         @media (max-width: 600px) {
-          :host { --header-height: 9vh; min-height: 64px; }
+          :host { --header-height: 7vh; min-height: 52px; }
 
           header {
-            min-height: 64px;
+            min-height: 52px;
             padding: 0 14px;
           }
 
@@ -106,8 +176,7 @@ class SiteHeader extends HTMLElement {
           }
 
           .name {
-            font-size: 0.9em;
-            transform: scale(1.25, 1.15);
+            font-size: clamp(0.5rem, 2.2vw, 0.64rem);
           }
 
           .logo-link { display: none; }
@@ -117,22 +186,23 @@ class SiteHeader extends HTMLElement {
             gap: 4px;
           }
           nav a { font-size: clamp(0.44rem, 2vw, 0.58rem); }
+          [data-description]::after { display: none; }
         }
       </style>
 
       <header id="header">
         <div class="inner">
-          <a class="name" href="${siteUrl("index.html")}" aria-label="Return to home">JULIA PUTKO</a>
-          <a class="logo-link" href="#footer" aria-label="Skip to footer">
+          <a class="name" href="${siteUrl("index.html")}" aria-label="Return to home" data-description="Home and selected portfolio work">JULIA PUTKO</a>
+          <a class="logo-link" href="#footer" aria-label="Skip to footer" data-description="Jump to contact links">
             <img class="logo" src="${siteUrl("assets/spiral2.png")}" alt="">
           </a>
           <nav aria-label="Main navigation">
             <ul>
-              <li><a href="${siteUrl("index.html")}">PORTFOLIO</a></li>
-              <li><a href="${siteUrl("stencil-maker.html")}">STENCIL</a></li>
-              <li><a href="${siteUrl("technochrome.html")}">CHROME</a></li>
-              <li><a href="${siteUrl("daily-art.html")}">DAILY</a></li>
-              <li><a href="${siteUrl("about.html")}">ABOUT</a></li>
+              <li><a href="${siteUrl("index.html")}" data-description="Browse galleries, sketches, and projects">PORTFOLIO</a></li>
+              <li><a href="${siteUrl("stencil-maker.html")}" data-description="Turn an uploaded image into stencil art">STENCIL</a></li>
+              <li><a href="${siteUrl("technochrome.html")}" data-description="Draw with metallic digital brushes">CHROME</a></li>
+              <li><a href="${siteUrl("daily-art.html")}" data-description="Generate a unique daily composition">DAILY</a></li>
+              <li><a href="${siteUrl("about.html")}" data-description="Read about Julia's art and engineering work">ABOUT</a></li>
             </ul>
           </nav>
         </div>
@@ -165,7 +235,10 @@ class SiteFooter extends HTMLElement {
           font-family: Arial, Helvetica, sans-serif;
         }
 
-        * { box-sizing: border-box; }
+        * {
+          box-sizing: border-box;
+          font-family: "Courier New", Courier, monospace !important;
+        }
 
         footer {
           display: flex;
