@@ -351,8 +351,8 @@ const getOutputSize = () => {
 };
 
 const clampPan = (width, height, zoom) => {
-  const maximumX = (width * zoom - width) / 2;
-  const maximumY = (height * zoom - height) / 2;
+  const maximumX = (width * zoom) / 2;
+  const maximumY = (height * zoom) / 2;
   panX = Math.max(-maximumX, Math.min(maximumX, panX));
   panY = Math.max(-maximumY, Math.min(maximumY, panY));
 };
