@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Artwork — Julia Putko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="daily-art.css">
+</head>
+<body class="daily-page">
+  <div class="scrollable-content">
+    <site-header></site-header>
+
+    <main class="daily-maker">
+      <header class="daily-intro">
+        <p class="daily-kicker">GENERATIVE TOOL</p>
+        <h1>Daily Artwork</h1>
+        <p>A new deterministic composition for every date and seed.</p>
+      </header>
+
+      <div class="daily-workspace">
+        <aside class="daily-controls">
+          <p class="daily-date-label">TODAY</p>
+          <time id="daily-date"></time>
+
+          <label for="daily-seed">SEED</label>
+          <input id="daily-seed" type="number" min="1" max="999999">
+
+          <button id="daily-randomize" type="button">NEW SEED</button>
+          <button id="daily-download" type="button">DOWNLOAD PNG</button>
+
+          <p class="daily-note">The same date and seed always create the same artwork.</p>
+        </aside>
+
+        <section class="daily-preview">
+          <div class="daily-preview-heading">
+            <span>DAILY COMPOSITION</span>
+            <span id="daily-signature"></span>
+          </div>
+          <canvas id="daily-canvas" width="1000" height="1000" aria-label="Generated daily artwork"></canvas>
+        </section>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script type="module" src="js/site-shell.js"></script>
+  <script src="js/daily-art.js"></script>
+</body>
+</html>

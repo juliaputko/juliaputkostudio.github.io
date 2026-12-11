@@ -1,0 +1,316 @@
+.stencil-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.84)),
+    var(--site-background-image) center / cover fixed;
+  color: #ddd;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.stencil-maker {
+  width: min(1040px, calc(100% - 24px));
+  margin: 34px auto 65px;
+  padding: clamp(14px, 3vw, 28px);
+  border: 6px ridge #9e1c37;
+  background:
+    linear-gradient(rgba(117, 15, 35, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(117, 15, 35, 0.06) 1px, transparent 1px),
+    #050505;
+  background-size: 12px 12px;
+  box-shadow: 10px 10px 0 #24050c;
+}
+
+.stencil-maker::before {
+  display: block;
+  margin-bottom: 20px;
+  padding: 5px 8px;
+  border: 2px inset #79152a;
+  background: #130207;
+  color: #d12648;
+  content: "STENCIL MAKER";
+  font: 0.63rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.stencil-intro {
+  margin-bottom: 26px;
+  padding: 12px 10px 25px;
+  border-bottom: 1px dashed #9e1c37;
+  text-align: center;
+}
+
+.stencil-kicker {
+  margin: 0 0 6px;
+  color: #888;
+  font: 0.6rem "Courier New", monospace;
+  letter-spacing: 0.2em;
+}
+
+.stencil-intro h1 {
+  margin: 0;
+  color: #d12648;
+  font: 400 clamp(2.2rem, 5vw, 3.8rem)/1 "Great Vibes", cursive;
+  text-shadow: 2px 2px 0 #4c0917;
+}
+
+.stencil-intro > p:last-child {
+  max-width: 62ch;
+  margin: 5px auto 0;
+  color: #aaa;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.stencil-workspace {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.stencil-controls,
+.stencil-preview {
+  min-width: 0;
+  padding: 10px;
+  border: 4px ridge #77162a;
+  background: #090909;
+}
+
+.stencil-dropzone {
+  display: flex;
+  min-height: 175px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 18px;
+  border: 3px dashed #b42140;
+  background: #110207;
+  color: #ddd;
+  text-align: center;
+  cursor: pointer;
+}
+
+.stencil-dropzone:hover,
+.stencil-dropzone.is-dragging {
+  border-color: #ff3159;
+  background: #270713;
+}
+
+.stencil-dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+}
+
+.dropzone-mark {
+  color: #d12648;
+  font: 2.8rem/0.8 "Courier New", monospace;
+}
+
+.stencil-dropzone strong {
+  margin-top: 12px;
+  font: bold 0.72rem "Courier New", monospace;
+}
+
+.stencil-dropzone > span:not(.dropzone-mark) {
+  margin-top: 6px;
+  color: #999;
+  font-size: 0.72rem;
+}
+
+.stencil-dropzone small {
+  margin-top: 15px;
+  color: #6e6e6e;
+  font: 0.52rem "Courier New", monospace;
+}
+
+.stencil-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stencil-modes {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+
+.stencil-modes legend,
+.stencil-options > label:not(.stencil-check) {
+  color: #a8a8a8;
+  font: bold 0.58rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.stencil-modes legend {
+  margin-bottom: 7px;
+}
+
+.stencil-modes > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.stencil-mode {
+  min-height: 34px;
+  border: 3px outset #77162a;
+  border-radius: 0;
+  background: #140309;
+  color: #bbb;
+  font: bold 0.55rem "Courier New", monospace;
+  cursor: pointer;
+}
+
+.stencil-mode:active,
+.stencil-mode.is-active {
+  border-style: inset;
+  background: #a01c37;
+  color: #fff;
+}
+
+.stencil-options > label:not(.stencil-check) {
+  display: flex;
+  justify-content: space-between;
+}
+
+#threshold-value,
+#detail-value,
+#contrast-value {
+  color: #e02a4d;
+}
+
+#stencil-threshold,
+#stencil-detail,
+#stencil-contrast {
+  width: 100%;
+  accent-color: #b51e3c;
+}
+
+.stencil-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #aaa;
+  font: 0.68rem "Courier New", monospace;
+}
+
+.stencil-check input {
+  accent-color: #b51e3c;
+}
+
+#stencil-format,
+#stencil-reset,
+#stencil-download {
+  width: 100%;
+  min-height: 38px;
+  border: 3px outset #77162a;
+  border-radius: 0;
+  background: #120308;
+  color: #ddd;
+  font: bold 0.62rem "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+
+#stencil-format {
+  padding: 0 8px;
+}
+
+#stencil-reset,
+#stencil-download {
+  cursor: pointer;
+}
+
+#stencil-reset:active,
+#stencil-download:active {
+  border-style: inset;
+}
+
+#stencil-reset:hover {
+  color: #e02a4d;
+}
+
+#stencil-download {
+  background: #9f1a35;
+  color: #fff;
+}
+
+#stencil-download:disabled {
+  border-color: #333;
+  background: #171717;
+  color: #555;
+  cursor: not-allowed;
+}
+
+.stencil-privacy {
+  margin: 11px 0 0;
+  color: #666;
+  font: 0.52rem/1.4 "Courier New", monospace;
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 5px 9px;
+  color: #aaa;
+  font: bold 0.58rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.preview-stage {
+  display: flex;
+  min-height: 610px;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 22px);
+  border: 3px inset #77162a;
+  background:
+    linear-gradient(45deg, #181818 25%, transparent 25%),
+    linear-gradient(-45deg, #181818 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #181818 75%),
+    linear-gradient(-45deg, transparent 75%, #181818 75%),
+    #0c0c0c;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+}
+
+#preview-empty {
+  color: #777;
+  font: 0.72rem "Courier New", monospace;
+}
+
+#stencil-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  background: #fff;
+  image-rendering: auto;
+  box-shadow: 5px 5px 0 #2f0710;
+}
+
+@media (max-width: 760px) {
+  .stencil-maker {
+    width: calc(100% - 14px);
+    margin-top: 14px;
+    border-width: 4px;
+    box-shadow: 5px 5px 0 #24050c;
+  }
+
+  .stencil-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .stencil-controls,
+  .stencil-preview {
+    border-width: 3px;
+  }
+
+  .preview-stage {
+    min-height: 360px;
+  }
+}

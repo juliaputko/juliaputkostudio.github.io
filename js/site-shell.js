@@ -97,7 +97,12 @@ class SiteHeader extends HTMLElement {
 
           header {
             min-height: 64px;
-            padding: 0 20px;
+            padding: 0 14px;
+          }
+
+          .inner {
+            grid-template-columns: auto 1fr;
+            gap: 10px;
           }
 
           .name {
@@ -105,12 +110,13 @@ class SiteHeader extends HTMLElement {
             transform: scale(1.25, 1.15);
           }
 
-          .logo {
-            width: 36px;
-            height: 36px;
-          }
+          .logo-link { display: none; }
 
-          nav a { font-size: 0.72rem; }
+          ul {
+            display: flex;
+            gap: 4px;
+          }
+          nav a { font-size: clamp(0.44rem, 2vw, 0.58rem); }
         }
       </style>
 
@@ -123,6 +129,9 @@ class SiteHeader extends HTMLElement {
           <nav aria-label="Main navigation">
             <ul>
               <li><a href="${siteUrl("index.html")}">PORTFOLIO</a></li>
+              <li><a href="${siteUrl("stencil-maker.html")}">STENCIL</a></li>
+              <li><a href="${siteUrl("technochrome.html")}">CHROME</a></li>
+              <li><a href="${siteUrl("daily-art.html")}">DAILY</a></li>
               <li><a href="${siteUrl("about.html")}">ABOUT</a></li>
             </ul>
           </nav>

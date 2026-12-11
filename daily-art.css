@@ -1,0 +1,155 @@
+.daily-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.84)),
+    var(--site-background-image) center / cover fixed;
+  color: #ddd;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.daily-maker {
+  width: min(960px, calc(100% - 24px));
+  margin: 34px auto 65px;
+  padding: clamp(14px, 3vw, 28px);
+  border: 6px ridge #9e1c37;
+  background:
+    linear-gradient(rgba(117, 15, 35, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(117, 15, 35, 0.06) 1px, transparent 1px),
+    #050505;
+  background-size: 12px 12px;
+  box-shadow: 10px 10px 0 #24050c;
+}
+
+.daily-maker::before {
+  display: block;
+  margin-bottom: 20px;
+  padding: 5px 8px;
+  border: 2px inset #79152a;
+  background: #130207;
+  color: #d12648;
+  content: "DAILY GENERATOR";
+  font: 0.63rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.daily-intro {
+  margin-bottom: 26px;
+  padding: 12px 10px 25px;
+  border-bottom: 1px dashed #9e1c37;
+  text-align: center;
+}
+
+.daily-kicker {
+  margin: 0 0 6px;
+  color: #888;
+  font: 0.6rem "Courier New", monospace;
+  letter-spacing: 0.2em;
+}
+
+.daily-intro h1 {
+  margin: 0;
+  color: #d12648;
+  font: 400 clamp(2.2rem, 5vw, 3.8rem)/1 "Great Vibes", cursive;
+  text-shadow: 2px 2px 0 #4c0917;
+}
+
+.daily-intro > p:last-child {
+  margin: 5px auto 0;
+  color: #aaa;
+  font-size: 0.86rem;
+}
+
+.daily-workspace {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.daily-controls,
+.daily-preview {
+  min-width: 0;
+  padding: 10px;
+  border: 4px ridge #77162a;
+  background: #090909;
+}
+
+.daily-controls {
+  display: grid;
+  gap: 10px;
+}
+
+.daily-date-label,
+.daily-controls > label {
+  margin: 0;
+  color: #a8a8a8;
+  font: bold 0.58rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+#daily-date {
+  margin: -4px 0 8px;
+  color: #d12648;
+  font: 1rem "Times New Roman", Times, serif;
+}
+
+#daily-seed,
+#daily-randomize,
+#daily-download {
+  width: 100%;
+  min-height: 38px;
+  border: 3px outset #77162a;
+  border-radius: 0;
+  background: #120308;
+  color: #ddd;
+  font: bold 0.62rem "Courier New", monospace;
+}
+
+#daily-seed {
+  padding: 0 8px;
+}
+
+#daily-randomize,
+#daily-download {
+  cursor: pointer;
+}
+
+#daily-randomize:active,
+#daily-download:active {
+  border-style: inset;
+}
+
+#daily-download {
+  background: #9f1a35;
+  color: #fff;
+}
+
+.daily-note {
+  margin: 2px 0 0;
+  color: #666;
+  font: 0.52rem/1.4 "Courier New", monospace;
+}
+
+.daily-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 5px 9px;
+  color: #aaa;
+  font: bold 0.58rem "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+#daily-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px inset #77162a;
+  background: #eee7dc;
+}
+
+@media (max-width: 700px) {
+  .daily-workspace {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stencil Maker — Julia Putko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stencil-maker.css">
+</head>
+<body class="stencil-page">
+  <div class="scrollable-content">
+    <site-header></site-header>
+
+    <main class="stencil-maker">
+      <header class="stencil-intro">
+        <p class="stencil-kicker">IMAGE TOOL</p>
+      </header>
+
+      <div class="stencil-workspace">
+        <section class="stencil-controls" aria-label="Stencil controls">
+          <label class="stencil-dropzone" id="stencil-dropzone" for="stencil-file">
+            <input id="stencil-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span class="dropzone-mark" aria-hidden="true">+</span>
+            <strong>DROP IMAGE HERE</strong>
+            <span>or click to choose a file</span>
+            <small>PNG, JPG, WEBP or GIF</small>
+          </label>
+
+          <div class="stencil-options">
+            <fieldset class="stencil-modes">
+              <legend>STENCIL STYLE</legend>
+              <div>
+                <button class="stencil-mode is-active" type="button" data-mode="linework">LINEWORK</button>
+                <button class="stencil-mode" type="button" data-mode="contour">CONTOUR</button>
+                <button class="stencil-mode" type="button" data-mode="threshold">THRESHOLD</button>
+                <button class="stencil-mode" type="button" data-mode="adaptive">SMART</button>
+                <button class="stencil-mode" type="button" data-mode="dots">DOTS</button>
+                <button class="stencil-mode" type="button" data-mode="lines">LINES</button>
+                <button class="stencil-mode" type="button" data-mode="crosshatch">CROSSHATCH</button>
+                <button class="stencil-mode" type="button" data-mode="stipple">STIPPLE</button>
+              </div>
+            </fieldset>
+
+            <label for="stencil-threshold">
+              <span>LEVEL</span>
+              <output id="threshold-value" for="stencil-threshold">128</output>
+            </label>
+            <input id="stencil-threshold" type="range" min="0" max="255" value="128">
+
+            <label for="stencil-detail">
+              <span>DETAIL</span>
+              <output id="detail-value" for="stencil-detail">1</output>
+            </label>
+            <input id="stencil-detail" type="range" min="1" max="15" value="1">
+
+            <label for="stencil-contrast">
+              <span>CONTRAST</span>
+              <output id="contrast-value" for="stencil-contrast">30</output>
+            </label>
+            <input id="stencil-contrast" type="range" min="-80" max="100" value="30">
+
+            <label class="stencil-check">
+              <input id="stencil-invert" type="checkbox">
+              <span>Invert black and white</span>
+            </label>
+
+            <label class="stencil-check">
+              <input id="stencil-transparent" type="checkbox">
+              <span>Transparent white areas</span>
+            </label>
+
+            <label for="stencil-format">DOWNLOAD FORMAT</label>
+            <select id="stencil-format">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPG</option>
+            </select>
+
+            <button id="stencil-reset" type="button">RESET TO DEFAULTS</button>
+            <button id="stencil-download" type="button" disabled>DOWNLOAD STENCIL</button>
+          </div>
+
+          <p class="stencil-privacy">Your image is processed locally and is not uploaded.</p>
+        </section>
+
+        <section class="stencil-preview" aria-live="polite">
+          <div class="preview-heading">
+            <span>STENCIL PREVIEW</span>
+            <span id="stencil-size"></span>
+          </div>
+          <div class="preview-stage" id="preview-stage">
+            <p id="preview-empty">Your stencil will appear here.</p>
+            <canvas id="stencil-canvas" hidden></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script type="module" src="js/site-shell.js"></script>
+  <script src="js/stencil-maker.js"></script>
+</body>
+</html>

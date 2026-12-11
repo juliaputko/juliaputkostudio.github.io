@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technochrome — Julia Putko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="technochrome.css">
+</head>
+<body class="chrome-page">
+  <div class="scrollable-content">
+    <site-header></site-header>
+
+    <main class="chrome-studio">
+      <header class="chrome-intro">
+        <p class="chrome-kicker">DIGITAL DRAWING TOOL</p>
+  
+      </header>
+
+      <div class="chrome-workspace">
+        <aside class="chrome-controls" aria-label="Drawing controls">
+          <fieldset class="brush-picker">
+            <legend>BRUSH</legend>
+            <div>
+              <button class="brush-button" type="button" data-brush="chrome">CHROME</button>
+              <button class="brush-button" type="button" data-brush="ribbon">RIBBON</button>
+              <button class="brush-button" type="button" data-brush="plasma">PLASMA</button>
+              <button class="brush-button" type="button" data-brush="mercury">MERCURY</button>
+              <button class="brush-button" type="button" data-brush="blade">BLADE</button>
+              <button class="brush-button is-active" type="button" data-brush="filament">FILAMENT</button>
+              <button class="brush-button" type="button" data-brush="holo">HOLO</button>
+              <button class="brush-button" type="button" data-brush="circuit">CIRCUIT</button>
+              <button class="brush-button" type="button" data-brush="fuzz">FUZZ</button>
+              <button class="brush-button" type="button" data-brush="spray">SPRAY</button>
+              <button class="brush-button" type="button" data-brush="spikes">SPIKES</button>
+              <button class="brush-button" type="button" data-brush="tendril">TENDRIL</button>
+              <button class="brush-button" type="button" data-brush="biomorph">BIOMORPH</button>
+              <button class="brush-button" type="button" data-brush="nerve">NERVE</button>
+            </div>
+          </fieldset>
+
+          <div class="chrome-range">
+            <label for="chrome-size"><span>BRUSH SIZE</span><output id="chrome-size-value">34</output></label>
+            <input id="chrome-size" type="range" min="4" max="110" value="34">
+          </div>
+
+          <div class="chrome-range">
+            <label for="chrome-flow"><span>FLOW</span><output id="chrome-flow-value">72%</output></label>
+            <input id="chrome-flow" type="range" min="15" max="100" value="72">
+          </div>
+
+          <div class="chrome-range">
+            <label for="chrome-transparency"><span>TRANSPARENCY</span><output id="chrome-transparency-value">0%</output></label>
+            <input id="chrome-transparency" type="range" min="0" max="95" value="0">
+          </div>
+
+          <div class="chrome-range">
+            <label for="chrome-glow"><span>GLOW</span><output id="chrome-glow-value">24</output></label>
+            <input id="chrome-glow" type="range" min="0" max="60" value="24">
+          </div>
+
+          <div class="chrome-field">
+            <label for="chrome-color">COLOUR</label>
+            <input id="chrome-color" type="color" value="#8f182f">
+          </div>
+
+          <div class="chrome-field">
+            <label for="chrome-accent-color">ACCENT COLOUR</label>
+            <input id="chrome-accent-color" type="color" value="#6e79a5">
+          </div>
+
+          <div class="chrome-field">
+            <label for="chrome-symmetry">SYMMETRY</label>
+            <select id="chrome-symmetry">
+              <option value="none">None</option>
+              <option value="mirror">Mirror</option>
+              <option value="quad">Four-way</option>
+            </select>
+          </div>
+
+          <label class="chrome-check">
+            <input id="chrome-highlight" type="checkbox">
+            <span>Add contrasting highlights</span>
+          </label>
+
+          <div class="chrome-actions">
+            <button id="chrome-undo" type="button" disabled>UNDO</button>
+            <button id="chrome-clear" type="button">CLEAR</button>
+          </div>
+          <button id="chrome-download" type="button">DOWNLOAD PNG</button>
+          <p class="chrome-note">Try overlapping strokes and changing symmetry. Your drawing stays on this device.</p>
+        </aside>
+
+        <section class="chrome-canvas-panel">
+          <div class="canvas-heading">
+            <span>DRAWING FIELD</span>
+            <span id="chrome-status">POINTER READY</span>
+          </div>
+          <div class="chrome-stage" id="chrome-stage">
+            <canvas id="chrome-canvas" aria-label="Interactive Technochrome drawing canvas"></canvas>
+            <p class="canvas-hint" id="canvas-hint">DRAW A SWIRL</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script type="module" src="js/site-shell.js"></script>
+  <script src="js/technochrome.js"></script>
+</body>
+</html>
